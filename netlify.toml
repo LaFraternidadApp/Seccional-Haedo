@@ -1,0 +1,5 @@
+# Sitio estático: se publica tal cual desde la raíz del repositorio, sin compilar.
+# (Este archivo tiene prioridad sobre la configuración de build del panel de Netlify.)
+[build]
+  publish = "."
+  command = "echo 'Sitio estatico: no hace falta compilar'"
