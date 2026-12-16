@@ -1,0 +1,65 @@
+{
+ "modelos": [
+  {
+   "id": "gt22cw",
+   "nombre": "GT22 CW",
+   "detalle": "Elegí el tipo de plano.",
+   "planos": [
+    {
+     "id": "lubricacion",
+     "tipo": "Lubricación",
+     "icono": "gota",
+     "hojas": [
+      {
+       "w": 3370.0,
+       "h": 1889.0,
+       "modo": "svg",
+       "archivo": "locomotoras/gt22cw/lubricacion.svg",
+       "n": 73,
+       "textos": "locomotoras/gt22cw/lubricacion.json",
+       "v": "d139e74a",
+       "kb": 2018,
+       "titulo": "Hoja 1"
+      }
+     ]
+    },
+    {
+     "id": "refrigeracion",
+     "tipo": "Refrigeración",
+     "icono": "termometro",
+     "hojas": [
+      {
+       "w": 3370.0,
+       "h": 1631.0,
+       "modo": "svg",
+       "archivo": "locomotoras/gt22cw/refrigeracion.svg",
+       "n": 59,
+       "textos": "locomotoras/gt22cw/refrigeracion.json",
+       "v": "5a9d3987",
+       "kb": 381,
+       "titulo": "Hoja 1"
+      }
+     ]
+    },
+    {
+     "id": "combustible",
+     "tipo": "Combustible",
+     "icono": "surtidor",
+     "hojas": [
+      {
+       "w": 3338.0,
+       "h": 1797.0,
+       "modo": "svg",
+       "archivo": "locomotoras/gt22cw/combustible.svg",
+       "n": 18,
+       "textos": "locomotoras/gt22cw/combustible.json",
+       "v": "339ac7f9",
+       "kb": 2299,
+       "titulo": "Hoja 1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "titulo": "Vacaciones por letra",
+ "fuente": "Cuadro de vacaciones por letra (captura recibida el 14/12/2026)",
+ "anios": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027
+ ],
+ "filas": [
+  {
+   "mes": "Enero",
+   "verano": true,
+   "v": [
+    "F+",
+    "B+",
+    "E+",
+    "A+",
+    "D+",
+    "C+",
+    "F+",
+    "B+",
+    "E+",
+    "A+",
+    "D+",
+    "C+"
+   ]
+  },
+  {
+   "mes": "Febrero",
+   "verano": true,
+   "v": [
+    "D+",
+    "C+",
+    "F+",
+    "B+",
+    "E+",
+    "A+",
+    "D+",
+    "C+",
+    "F+",
+    "B+",
+    "E+",
+    "A+"
+   ]
+  },
+  {
+   "mes": "Marzo",
+   "verano": false,
+   "v": [
+    "B1",
+    "E1",
+    "A2",
+    "D2",
+    "A1",
+    "D1",
+    "C2",
+    "F2",
+    "C1",
+    "F1",
+    "B2",
+    "E2"
+   ]
+  },
+  {
+   "mes": "Abril",
+   "verano": false,
+   "v": [
+    "B2",
+    "E2",
+    "B1",
+    "E1",
+    "A2",
+    "D2",
+    "A1",
+    "D1",
+    "C2",
+    "F2",
+    "C1",
+    "F1"
+   ]
+  },
+  {
+   "mes": "Mayo",
+   "verano": false,
+   "v": [
+    "C1",
+    "F1",
+    "B2",
+    "E2",
+    "B1",
+    "E1",
+    "A2",
+    "D2",
+    "A1",
+    "D1",
+    "C2",
+    "F2"
+   ]
+  },
+  {
+   "mes": "Junio",
+   "verano": false,
+   "v": [
+    "C2",
+    "F2",
+    "C1",
+    "F1",
+    "B2",
+    "E2",
+    "B1",
+    "E1",
+    "A2",
+    "D2",
+    "A1",
+    "D1"
+   ]
+  },
+  {
+   "mes": "Julio",
+   "verano": false,
+   "v": [
+    "A1",
+    "D1",
+    "C2",
+    "F2",
+    "C1",
+    "F1",
+    "B2",
+    "E2",
+    "B1",
+    "E1",
+    "A2",
+    "D2"
+   ]
+  },
+  {
+   "mes": "Agosto",
+   "verano": false,
+   "v": [
+    "A2",
+    "D2",
+    "A1",
+    "D1",
+    "C2",
+    "F2",
+    "C1",
+    "F1",
+    "B2",
+    "E2",
+    "B1",
+    "E1"
+   ]
+  },
+  {
+   "mes": "Septiembre",
+   "verano": false,
+   "v": [
+    "E-",
+    "A-",
+    "D-",
+    "C-",
+    "F-",
+    "B-",
+    "E-",
+    "A-",
+    "D-",
+    "C-",
+    "F-",
+    "B-"
+   ]
+  },
+  {
+   "mes": "Octubre",
+   "verano": false,
+   "v": [
+    "F-",
+    "B-",
+    "E-",
+    "A-",
+    "D-",
+    "C-",
+    "F-",
+    "B-",
+    "E-",
+    "A-",
+    "D-",
+    "C-"
+   ]
+  },
+  {
+   "mes": "Noviembre",
+   "verano": false,
+   "v": [
+    "D-",
+    "C-",
+    "F-",
+    "B-",
+    "E-",
+    "A-",
+    "D-",
+    "C-",
+    "F-",
+    "B-",
+    "E-",
+    "A-"
+   ]
+  },
+  {
+   "mes": "Diciembre",
+   "verano": true,
+   "v": [
+    "A+",
+    "D+",
+    "C+",
+    "F+",
+    "B+",
+    "E+",
+    "A+",
+    "D+",
+    "C+",
+    "F+",
+    "B+",
+    "E+"
+   ]
+  }
+ ],
+ "notas": [
+  "14 Días Fracciona 7 En Verano",
+  "21 Días Fracciona 14 En Verano"
+ ]
+}

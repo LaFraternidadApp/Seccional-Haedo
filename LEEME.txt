@@ -1,0 +1,64 @@
+SELECTOR DE DIAGRAMAS - LÍNEA SARMIENTO (Diciembre 2026) - versión 202612160742
+
+QUÉ ES
+Una app web que funciona sola, sin cuenta y sin internet después de la primera vez. Cada persona arma su propia lista y queda guardada en su propio celular o computadora.
+Trae las listas de personal del período (legajo, lugar en la lista e ingreso) y la adjudicación con apellido y nombre. Son datos de compañeros: compartí el enlace solo con compañeros.
+
+PARA PUBLICARLA
+Opción A, rápida (sin GitHub)
+1. Entrá a https://app.netlify.com/drop y arrastrá este ZIP (o la carpeta descomprimida).
+2. Netlify te da un enlace que termina en netlify.app. Mandalo a tus compañeros.
+3. Para actualizar, volvé a arrastrar el ZIP nuevo al mismo sitio.
+
+Opción B, con GitHub (recomendada si se actualiza seguido)
+1. Creá un repositorio en GitHub y subí todo el contenido de este ZIP en la raíz (index.html, sw.js, config.json, etc.).
+2. En Netlify: Add new site > Import an existing project > GitHub > elegí el repositorio. Build command: vacío. Publish directory: la raíz.
+3. Cada cambio que subas al repositorio se publica solo. Los celulares reciben la versión nueva al abrir la app: aparece el cartel "Hay una versión nueva" y se actualiza al tocar Actualizar. Sin conexión sigue funcionando con lo último que se guardó.
+
+PARA USARLA (cada compañero)
+1. Abrí el enlace en el navegador del celular (Chrome en Android, Safari en iPhone).
+2. Android: menú del navegador > "Instalar app". iPhone: Compartir > "Añadir a pantalla de inicio".
+3. Queda un ícono como cualquier app y abre sin internet.
+
+ARCHIVOS QUE SE EDITAN A MANO (no hace falta tocar el código)
+- config.json: interruptor de "Pedidos de diagrama".
+    "activo": true o false.  true = convocatoria abierta, false = pausado (se puede mirar, no cambiar la lista).
+    "desde" y "hasta": fechas AAAA-MM-DD, opcionales. Fuera de ese rango queda pausado solo.
+    "ciclo": texto del período que se muestra (si está vacío usa el de los diagramas).
+    "mensaje": aviso que se muestra arriba en Pedidos.
+    "pdf": ruta (por ejemplo pdf/Diagramas.pdf) o enlace https del PDF original; muestra el botón "Abrir el PDF original".
+- avisos.json: novedades de todo el grupo. Cada aviso: "t" título, "x" texto, "p" prioridad (c crítico, i importante, n informativo), "d" vigente desde y "h" vigente hasta (AAAA-MM-DD, opcionales).
+- vacaciones.json: cuadro de vacaciones por letra. "anios" son las columnas, "filas" los 12 meses con sus casillas ("verano": true resalta la fila) y "notas" los textos al pie.
+- locomotoras.json: catálogo de Locomotoras (modelos > tipos de plano > hojas). No se edita a mano: lo escribe plano.py al cargar un PDF (ver más abajo).
+Para que estos cambios lleguen, subí el archivo al repositorio (o el ZIP a Netlify Drop). No hace falta regenerar nada más.
+
+LOCOMOTORAS: CARGAR O CAMBIAR PLANOS
+Estructura de la app: Locomotoras > Modelo (ej. GT22 CW) > Tipo de plano (Lubricación, Refrigeración, Combustible, ...) > Visor.
+Cada PDF se convierte una sola vez (igual que los sectores): dibujo vectorial sin textos + capa de textos aparte. Eso permite girar el plano a 0, 90, 180 y 270 grados y que las letras y los números sigan derechos.
+Para cargar un PDF hay dos caminos:
+  A) Mandáselo a Claude (un PDF de una página por tipo de plano) y devuelve el ZIP completo.
+  B) Hacerlo vos en una computadora con Python 3: pip install pymupdf fonttools, y después, por cada PDF:
+       python3 plano.py --site . add --modelo gt22cw --nombre "GT22 CW" --tipo lubricacion --titulo "Lubricación" --pdf "Sistema de Lubricacion GT22 CW.pdf"
+       python3 plano.py --site . add --modelo gt22cw --tipo refrigeracion --titulo "Refrigeración" --pdf "Sistema de Refrigeracion GT22 CW.pdf"
+       python3 plano.py --site . add --modelo gt22cw --tipo combustible --titulo "Combustible" --pdf "Sistema de Combustible GT22 CW.pdf"
+     Corré los comandos parado en la carpeta del repositorio (la que tiene index.html y locomotoras.json); --site . indica esa carpeta (con --site <carpeta> se indica otra). "python3 plano.py --site . list" muestra lo cargado y "python3 plano.py --site . check" lo verifica.
+     Otro modelo: otro --modelo y --nombre (ej. --modelo gt22cu --nombre "GT22 CU"). Otro tipo de plano: otro --tipo y --titulo (ej. --tipo electrico --titulo "Eléctrico"). Más de una hoja del mismo tipo: --hoja 2.
+El conversor, solo, hace tres arreglos: (1) recorta los márgenes en blanco de la hoja (si por algún motivo no querés el recorte, agregá --sin-recorte al comando); (2) corrige los textos de los planos de AutoCAD que salen con letras raras al copiarlos (por ejemplo "Kg/cm²"); (3) achica el dibujo para que pese menos.
+Qué se sube al repositorio: locomotoras.json y la carpeta locomotoras/ completa. Nada más.
+Sin conexión: la app guarda cada plano (con su huella ?v=) la primera vez que se instala o se actualiza, y los muestra del caché. Si un plano no se pudo bajar al instalar, se baja al abrirlo con conexión.
+Actualizar un plano: cargá el PDF nuevo con el mismo --modelo y --tipo. La huella cambia sola y los celulares bajan solo ese plano; los demás se reutilizan.
+Si el PDF es un escaneo (una foto de la hoja) el plano se guarda como imagen: se puede mover, acercar y girar, pero las letras giran junto con el dibujo.
+
+CERRAR UN CICLO (cuando termina una ronda de pedidos)
+1. Pausá los pedidos: config.json con "activo": false.
+2. Con el PDF de diagramas y la adjudicación nuevos se vuelven a generar los datos (se le piden a Claude: devuelve el ZIP completo). Entran los diagramas y las adjudicaciones nuevas y salen las anteriores.
+3. Guardá el ZIP anterior en una carpeta ciclos/ del repositorio como historial (la app no la usa).
+4. Subí el ZIP nuevo. La lista de cada persona se guarda por período, así que la del período anterior no se mezcla con la nueva.
+5. Cuando abra la próxima convocatoria, config.json con "activo": true.
+
+IMPORTANTE
+- Cualquiera que tenga el enlace puede abrir la app. Mandalo solo a tus compañeros. El legajo funciona como llave de ingreso, pero los datos viajan dentro de la app: es una barrera práctica, no una protección fuerte.
+- Cada lista queda solo en el dispositivo donde se armó. Para no perderla usá "Respaldo de tu lista".
+- Las fotos (carnet, cupón médico y chequeos) quedan solo en ese dispositivo; no se suben a ningún lado ni entran en el respaldo.
+- Android: con la app instalada, "Diagramas" aparece en el menú Compartir de las fotos. En iPhone Apple no lo permite: usá "Sacar foto" o "Pegar imagen copiada" en Chequeos.
+- Cotejá siempre con el PDF oficial antes de entregar el pedido.

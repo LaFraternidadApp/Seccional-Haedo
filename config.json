@@ -1,0 +1,10 @@
+{
+ "pedidos": {
+  "activo": true,
+  "ciclo": "",
+  "desde": "",
+  "hasta": "",
+  "mensaje": "",
+  "pdf": ""
+ }
+}

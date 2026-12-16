@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/*.json
+  Cache-Control: no-cache
+# Los planos de locomotoras (/locomotoras/...) no necesitan regla: cada archivo lleva su huella (?v=) y el service worker los sirve del caché.
